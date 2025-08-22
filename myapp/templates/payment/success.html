@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Successful</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .success-container {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .success-container .icon {
+      font-size: 60px;
+      color: #00b894;
+      margin-bottom: 20px;
+    }
+
+    .success-container h2 {
+      color: #2d3436;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .success-container p {
+      font-size: 16px;
+      color: #636e72;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #00b894;
+      color: white;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #019875;
+    }
+
+    .download-link {
+      display: block;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #0984e3;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="success-container">
+    <div class="icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <h2>Payment Successful!</h2>
+    <p>Thank you for your payment. Your transaction was successful.</p>
+
+    <a href="{% url 'myviewcart' %}" class="btn">
+        <i class="fas fa-download"></i> Click here to download material
+    </a>
+  </div>
+
+</body>
+</html>

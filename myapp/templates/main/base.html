@@ -1,0 +1,226 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>PremiumProjects</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      <link rel="stylesheet" href="{% static 'css/index.css' %}"> 
+      {% block head %}
+      {% endblock %}
+  </head>
+  
+  <body>
+    <div class="container">
+      <div class="header"></div> 
+      <!-- Top Bar -->
+     <div class="myheader">
+        <p class="left-contact">Whatsapp for project enquiry: +234 708 485 7977</p>
+        <p class="right-contact">Looking for web developer??  whatsapp:07046493072</p>
+      </div> 
+
+        
+      <!-- Mobile Topbar -->
+      <div class="mobile-topbar">
+
+        <div class="menu-toggle" id="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+
+
+        <div class="mobile-dropdowns">
+          <!-- PDF -->
+          <div class="dropdown-mobile" id="mobile-pdf">
+            {% comment %} <button class="dropdown-btn">PDF <i class="fas fa-caret-down"></i></button> {% endcomment %}
+            <button class="dropdown-btn">
+              <span class="icon-container">
+                <i class="fas fa-file-pdf"></i>
+                {% if cart_item_count > 0 %}
+                  <span class="cart-count">{{ cart_item_count }}</span>
+                {% endif %}
+              </span>
+              PDF <i class="fas fa-caret-down"></i>
+            </button>
+
+            <div class="dropdown-content-mobile">
+              <a href="{% url 'myviewcart' %}">New Order</a>
+              <a href="#">Order History</a>
+              <a href="#">Track Order</a>
+            </div>
+          </div>
+          
+
+
+          <!-- Account -->
+          <div class="dropdown-mobile" id="mobile-account">
+            <button class="dropdown-btn">Account <i class="fas fa-caret-down"></i></button>
+            <div class="dropdown-content-mobile">
+              <a href="{% url 'myregistration' %}">Sign-up</a>
+              <a href="{% url 'mylogin' %}">Login</a>
+              <a href="{% url 'mylogout' %}">Logout</a>
+            </div>
+          </div>
+        </div>
+
+
+
+        <nav class="sidebar" id="sidebar">
+        <div class="close-btn" id="close-btn">&times;</div>
+        <ul>
+          <li><a href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="{% url 'faculty' %}"><i class="fas fa-university"></i> Faculties</a></li>
+          <li><a href="{% url 'services' %}"><i class="fas fa-cogs"></i> Our Services</a></li>
+          <li><a href="{% url 'About_us' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="{% url 'contact' %}"><i class="fas fa-phone"></i> Contact</a></li>
+        </ul>
+      </nav>
+
+      </div>
+      
+
+
+
+      <!-- Desktop Navbar -->
+      <nav class="navbar">
+        <div class="logo">PremiumProjects</div>
+          <ul class="nav-links">
+            <li><a href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="{% url 'faculty' %}"><i class="fas fa-university"></i> Faculties</a></li>
+            <li><a href="{% url 'services' %}"><i class="fas fa-cogs"></i> Our Services</a></li>
+            <li><a href="{% url 'About_us' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
+            <li><a href="{% url 'contact' %}"><i class="fas fa-phone"></i> Contact</a></li>
+
+            <li class="dropdown-parent-order">
+              <a href="#" class="pdf-icon-wrapper">
+                <span class="icon-container">
+                  <i class="fas fa-file-pdf"></i>
+                  {% if cart_item_count > 0 %}
+                    <span class="cart-count">{{ cart_item_count }}</span>
+                  {% endif %}
+                </span>
+                PDF
+              </a>
+
+              <div class="dropdown">
+                <a href="{% url 'myviewcart' %}"><i class="fas fa-shopping-cart"></i>Material Cart</a>
+                <a href="#"><i class="fas fa-history"></i>Order History</a>
+                <a href="#"><i class="fas fa-truck"></i> Track Order</a>
+              </div>
+
+            </li>
+
+
+            <li class="dropdown-parent-account">
+              <a href="#"><i class="fas fa-user"></i> Account</a>
+              <div class="account-dropdown">
+                <a href="{% url 'myregistration' %}"><i class="fas fa-user-plus"></i>Sign-up</a>
+                <a href="{% url 'mylogin' %}"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="{% url 'mylogout' %}"><i class="fas fa-right-from-bracket"></i>Logout</a>
+              </div>
+            </li>
+          </ul>
+        <div>
+      </nav> 
+
+      <!-- Sidebar Navigation -->
+       <nav class="sidebar" id="sidebar">
+        <div class="close-btn" id="close-btn">&times;</div>
+        <ul>
+          <li><a href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="{% url 'faculty' %}"><i class="fas fa-university"></i> Faculties</a></li>
+          <li><a href="{% url 'services' %}"><i class="fas fa-cogs"></i> Our Services</a></li>
+          <li><a href="{% url 'About_us' %}"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="{% url 'contact' %}"><i class="fas fa-phone"></i> Contact</a></li>
+        </ul>
+      </nav> 
+
+      
+        
+       
+    {% block content %}
+
+    {% endblock %}
+        
+        
+      <div class="footer2">
+        <div class="footer-columns">
+          <!-- About or Description -->
+          <div class="footer-column">
+            <h4>About Us</h4>
+            <p>We provide quality academic project materials,research support, and expert guidance for students across various departments.</p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="{% url 'index' %}">Home</a></li>
+              <li><a href="{% url 'search_bar' %}">Search Projects</a></li>
+              <li><a href="{% url 'mylogin' %}">Login/Register</a></li>
+              <li><a href="{% url 'contact' %}">Request Custom Project</a></li>
+              <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div class="footer-column">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a href="{% url 'services' %}">Project Materials</a></li>
+              <li><a href="{% url 'services' %}">Project Correction</a></li>
+              <li><a href="{% url 'services' %}">Editing & Formatting</a></li>
+              <li><a href="{% url 'services' %}">Term Papers</a></li>
+              <li><a href="{% url 'services' %}">Seminar & Assignments</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="footer-column">
+            <h4>Contact Info</h4>
+            <p>📞 +234 708 485 7977</p>
+            <p>💬 WhatsApp Only</p>
+            <p>📧 Email: daitoroben@gmail.com</p>
+          </div>
+
+
+          <!-- Footer Bottom Bar -->
+          <div class="footer-bottom">
+            <p>&copy; 2025 PremiumProjects. All rights reserved.</p>
+          </div>
+
+        </div> 
+      </div>
+      
+
+    <script>
+      // 1. Toggle mobile dropdowns (PDF & Account)
+      document.querySelectorAll('.dropdown-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const parent = this.parentElement;
+          parent.classList.toggle('active');
+
+          // Close other dropdowns
+          document.querySelectorAll('.dropdown-mobile').forEach(other => {
+            if (other !== parent) other.classList.remove('active');
+          });
+        });
+      });
+
+      // 2. Toggle sidebar menu (hamburger)
+      const sidebar = document.getElementById('sidebar');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const closeBtn = document.getElementById('close-btn');
+
+      mobileMenu.addEventListener('click', () => {
+        sidebar.style.left = '0';
+      });
+
+      closeBtn.addEventListener('click', () => {
+        sidebar.style.left = '-100%';
+      });
+    </script>
+
+  </body>
+</html> 
+

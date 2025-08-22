@@ -1,0 +1,74 @@
+{% extends 'main/real_index.html' %}
+{% load static %}
+
+{% block head %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/view_cart.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="hk">
+
+  <h2>Your Cart</h2>
+
+  {% if cart %}
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Chapters</th>
+        <th>Pages</th>
+        <th>Format</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in cart %}
+      <tr>
+        <td><i class="fas fa-file-pdf"></i> {{ item.materials.names_of_pdf_materials }}</td>
+        <td>{{ item.materials.number_of_chapters }}</td>
+        <td>{{ item.materials.number_of_pages }}</td>
+        <td>{{ item.materials.format_of_materials }}</td>
+        <td>₦{{ item.price }}</td>
+        <td>
+          <form action="{% url 'remove_from_cart' item.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="remove-btn">
+              <i class="fas fa-trash-alt"></i> Remove
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="total-section">
+    <strong>Total:</strong> ₦{{ order.total_amount }}
+  </div>
+
+   
+
+  <div class="cart-actions">
+    <a href="{% url 'index' %}" class="btn-continue"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+    
+    <div class="proceed-buttons">
+      <a href="{% url 'initiate_payment' %}" class="btn-checkout"><i class="fas fa-lock"></i>  paystack--- Proceed to Checkout</a>
+      <a href="{% url 'flutterwave_payment' %}" class="btn-checkout"><i class="fas fa-lock"></i>  flutterwave Proceed to Checkout</a>
+    </div>
+
+  </div>
+
+
+
+  {% else %}
+    <p style="text-align:center; font-size:16px;">Your cart is currently empty.</p>
+    <div style="text-align:center; margin-top:20px;">
+      <a href="{% url 'index' %}" class="btn-continue"><i class="fas fa-arrow-left"></i> Start Shopping</a>
+    </div>
+  {% endif %}
+
+  </div>
+{% endblock %}

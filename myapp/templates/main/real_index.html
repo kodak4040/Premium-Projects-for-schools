@@ -1,0 +1,87 @@
+{% extends "main/base.html" %} 
+{% load static %}
+{% block content %}
+    <div class="main">
+        <div class="childern">
+            <a class="department-title" href="">CHOOSE YOUR DEPARTMENT</a>
+            <ul class="department-list">
+                        
+            {% for dept in department %}
+                <li><a href="{% url 'my_materials' dept.pk %}">{{ dept.names_of_department }}</a></li>
+            {% endfor %}
+            </ul>
+
+        </div>
+
+
+        <div class="children search-section">
+            <div class="search-container">
+            <form action="{% url 'search_bar' %}" method="get">
+                <input type="text" name="query" placeholder="Search for anything..." class="search-box" />
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+            </div>
+
+            <p class="caption">High-light of some Academic services we render:</p>
+
+            <div class="services-box">
+            <span>Project Materials</span>
+            <span>Assignments</span>
+            <span>Seminar</span>
+            <span>Book Review</span>
+            <span>Term Paper</span>
+            <span>Proofreading</span>
+            <span>Data Analysis</span>
+            <span>Editing of Project Works</span>
+            <span>Project Correction Experts</span>
+            <span>Plagiarism Check</span>
+            </div>
+        </div>
+
+
+        <div class="childern"> 
+            <img src="{% static 'images/better.jpg' %}" alt=""> 
+        </div>
+
+        </div>
+
+
+        <div class="footer1">
+        <h2 class="section-title">How This Site Works</h2>
+        <div class="how-it-works">
+            <p>This platform offers access to a wide collection of academic project materials for students across various departments.</p>
+            <p>You can use the search bar to find materials, register or login to download, or request editing/correction services.</p>
+            <p>After login click on "CHOOSE YOUR DEPARTMENT" or search for materials or department,then select your materials, click add to cart, after click the PDF icon on the home page to see all materials you have selected, then proceed payment to get materials</p>
+            <p>We support term papers, seminar papers, assignments, photocopy services, and more.</p>
+        </div>
+
+
+        <div class="topics-section">
+  <h3 class="topics-title">HIGHLIGHTS OF PROJECT TOPICS</h3>
+  <div class="topics-columns">
+    
+    <ul class="custom-list">
+      {% for x in material %}
+        {% if forloop.counter|divisibleby:2 == False %}
+          <li>
+            <a href="{% url 'second_materials' x.pk %}">{{ x.names_of_pdf_materials }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+
+    <ul class="custom-list">
+      {% for x in material %}
+        {% if forloop.counter|divisibleby:2 %}
+          <li>
+            <a href="{% url 'second_materials' x.pk %}">{{ x.names_of_pdf_materials }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+
+  </div>
+</div>
+
+    </div>
+{% endblock  %}

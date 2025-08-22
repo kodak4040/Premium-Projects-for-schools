@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Unsuccessful</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      max-width: 450px;
+      width: 90%;
+    }
+
+    .icon {
+      font-size: 70px;
+      color: #e63946;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #e63946;
+    }
+
+    h4 {
+      font-size: 18px;
+      font-weight: normal;
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    a.button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #e63946;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    a.button:hover {
+      background: #c92a3f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">❌</div>
+    <h2>Payment Unsuccessful!</h2>
+    <h4>Please check your internet connection before you try again.</h4>
+    <a href="{% url 'index' %}" class="button">Go Back Home</a>
+  </div>
+</body>
+</html>

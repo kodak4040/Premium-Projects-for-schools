@@ -1,0 +1,56 @@
+{% extends 'main/real_index.html' %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock%}
+    
+
+{% block content %}
+    <div class='cc'>
+        <div class="wrapper">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <h1>Login</h1>
+                <br><br>
+
+                {% if submitted %}
+                <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999;">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="toast-message alert alert-{{ message.tags }}" style="padding: 10px 20px; border-radius: 5px; margin-bottom: 10px;">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- Username -->
+                <div class="input-field">
+                    <input type="text" name="username" placeholder=" " required>
+                    <label for="username">Username</label>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <br>
+
+                <!-- Password -->
+                <div class="input-field">
+                    <input type="password" name="password" placeholder=" " required>
+                    <label for="password">Password</label>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <br>
+
+                <button type="submit" class="btn">Login</button>
+
+                <!-- Links -->
+                <div class="form-links">
+                    <a href="{% url 'password_reset' %}">Forgot password?</a>
+                    <a href="{% url 'myregistration' %}">Create Account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

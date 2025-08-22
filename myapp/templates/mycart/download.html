@@ -1,0 +1,44 @@
+{% extends 'main/real_index.html' %}
+{% load static %}
+
+{% block head %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/download.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class='hh'>
+  <div class="download-container">
+    <h2><i class="fas fa-check-circle success-icon"></i> Payment Successful</h2>
+    <p class="thank-you">Thank you for your purchase! Your PDF materials are ready to download.</p>
+
+    <div class="materials-list">
+      {% for item in cart %}
+        <div class="material-card">
+          <div class="material-info">
+            <h3><i class="fas fa-file-pdf"></i> {{ item.materials.names_of_pdf_materials }}</h3>
+            <p><strong>Chapters:</strong> {{ item.materials.number_of_chapters }}</p>
+            <p><strong>Pages:</strong> {{ item.materials.number_of_pages }}</p>
+            <p><strong>Format:</strong> {{ item.materials.format_of_materials }}</p>
+            <p><strong>Price:</strong> ₦{{ item.materials.price }}</p>
+          </div>
+          <div class="download-btn">
+            <a href="{{ item.materials.pdf_document.url }}" download>
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="back-home">
+      <a href="{% url 'index' %}" class="btn-home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+

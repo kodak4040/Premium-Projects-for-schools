@@ -1,0 +1,93 @@
+.hh {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f2f7ff;
+  margin: 0;
+  padding: 0;
+}
+
+
+.download-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.success-icon {
+  color: #27ae60;
+  margin-right: 10px;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+}
+
+.thank-you {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.materials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.material-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9faff;
+  padding: 20px;
+  border-left: 6px solid #4a90e2;
+  border-radius: 8px;
+}
+
+.material-info h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+.material-info p {
+  margin: 3px 0;
+  color: #555;
+}
+
+.download-btn a {
+  display: inline-block;
+  background: #4a90e2;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.download-btn a:hover {
+  background: #357ABD;
+}
+
+.back-home {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.btn-home {
+  text-decoration: none;
+  background: #888;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.btn-home:hover {
+  background: #555;
+}

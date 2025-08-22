@@ -1,0 +1,51 @@
+.gk{
+    background: #fff;
+}
+
+/* Container */
+.department-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.department-container h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #222;
+    font-weight: 600;
+    border-bottom: 3px solid #304e6cff;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Grid Layout */
+.department-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* Card Style */
+.department-card {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 1.1rem;
+    font-weight: 500;
+    box-shadow: 0px 3px 8px rgba(0,0,0,0.08);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect */
+.department-card:hover {
+    background: #304e6cff;
+    color: #fff;
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+}

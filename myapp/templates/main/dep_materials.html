@@ -1,0 +1,124 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'css/dep_materials.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="nn">
+    {% if materials %}
+      <h5>Some highligt of abstract,Introduction,chapter1 and Conclusion, click select Material to buy complete material.</h4>
+      
+      {% for material in materials %}
+        <div class="material-box">
+
+          <!-- Main Info -->
+          <div class="material-row">
+            <div><span class="material-label">Title:</span> <span class="material-value">{{ material.names_of_pdf_materials }}</span></div>
+            <div><span class="material-label">Chapters:</span> <span class="material-value">{{ material.number_of_chapters }}</span></div>
+            <div><span class="material-label">Pages:</span> <span class="material-value">{{ material.number_of_pages }}</span></div>
+            <div><span class="material-label">Format:</span> <span class="material-value">{{ material.format_of_materials }}</span></div>
+            <div><span class="material-label">Price:</span> <span class="material-value">₦{{ material.price }}</span></div>
+          </div>
+
+          
+          <!-- Abstract -->
+          <div class="material-text-block">
+            <span class="label">Abstract:</span>
+            <p class="preview">
+              <span class="short-text">{{ material.abstract|truncatewords:15 }}</span>
+              {% if material.abstract|length > 150 %}
+                <span class="more-text">{{ material.abstract }}</span>
+                <a href="" class="view-more">View More</a>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Introduction -->
+          <div class="material-text-block">
+            <span class="label">Introduction:</span>
+            <p class="preview">
+              <span class="short-text">{{ material.introduction|truncatewords:15 }}</span>
+              {% if material.introduction|length > 150 %}
+                <span class="more-text">{{ material.introduction }}</span>
+                <a href="#" class="view-more">View More</a>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Chapter 1 -->
+          <div class="material-text-block">
+            <span class="label">Chapter 1:</span>
+            <p class="preview">
+              <span class="short-text">{{ material.chapter1|truncatewords:15 }}</span>
+              {% if material.chapter1|length > 150 %}
+                <span class="more-text">{{ material.chapter1 }}</span>
+                <a href="#" class="view-more">View More</a>
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Conclusion -->
+          <div class="material-text-block">
+            <span class="label">Conclusion:</span>
+            <p class="preview">
+              <span class="short-text">{{ material.conclusion|truncatewords:15 }}</span>
+              {% if material.conclusion|length > 150 %}
+                <span class="more-text">{{ material.conclusion }}</span>
+                <a href="#" class="view-more">View More</a>
+              {% endif %}
+            </p>
+          </div>
+          <a href="{% url 'addcart' material.id  %}" class="add-to-cart-btn">
+            <i class="fas fa-shopping-cart"></i> Click here to select Material
+
+          </a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-results">No results found for "This Department"</p>
+    {% endif %}
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const links = document.querySelectorAll('.view-more');
+
+        links.forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const currentPreview = this.closest('.preview');
+            const allPreviews = document.querySelectorAll('.preview');
+
+            allPreviews.forEach(function (preview) {
+              const shortText = preview.querySelector('.short-text');
+              const moreText = preview.querySelector('.more-text');
+              const viewMoreLink = preview.querySelector('.view-more');
+
+              if (preview !== currentPreview) {
+                if (shortText) shortText.classList.remove('hide');
+                if (moreText) moreText.classList.remove('show');
+                if (viewMoreLink) viewMoreLink.textContent = "View More";
+              }
+            });
+
+            const shortText = currentPreview.querySelector('.short-text');
+            const moreText = currentPreview.querySelector('.more-text');
+
+            if (moreText.classList.contains('show')) {
+              moreText.classList.remove('show');
+              shortText.classList.remove('hide');
+              this.textContent = "View More";
+            } else {
+              moreText.classList.add('show');
+              shortText.classList.add('hide');
+              this.textContent = "View Less";
+            }
+          });
+        });
+      });
+    </script>
+  </div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Payment Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/paystack.css' %}"> 
+  </head>
+
+  <body>
+    <form method="POST">
+      {% csrf_token %}
+      <h2>Make Payment</h2>
+
+      <p>
+        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+        {{ paystack_form.email }}
+        <small>You can change your email address to your current address.</small>
+      </p>
+
+      <p>
+        <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+        <input type="text" name="phone" class="form-control" placeholder="e.g. 08012345678">
+        <small>(Optional) Insert number to pay with Opay</small>
+      </p>
+
+      <p>
+        <label for="amount"><i class="fas fa-money-bill-wave"></i> Amount</label>
+        {{ paystack_form.amount }}
+      </p>
+
+      <button type="submit" class="btn">
+        <i class="fas fa-lock"></i> Proceed to Pay
+      </button>
+
+    </form>
+  </body>
+</html>

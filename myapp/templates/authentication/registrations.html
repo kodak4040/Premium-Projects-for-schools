@@ -1,0 +1,49 @@
+{% extends 'main/real_index.html' %}
+{% load static %}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/registration.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="pp">
+    <div class="wrapper">
+        <form action="" method="POST">
+            {% csrf_token %}
+            <h1>Sign-up</h1>
+            <br><br>
+
+            
+            <!-- Floating Label Inputs -->
+            <div class="input-field">
+                <input type="text" name="username" placeholder=" " required>
+                <label for="username">Create Username</label>
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <br>
+
+            <div class="input-field">
+                <input type="email" name="email" placeholder=" " required>
+                <label for="email">Enter your email</label>
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <br>
+
+            <div class="input-field">
+                <input type="password" name="password" placeholder=" " required>
+                <label for="password">Password</label>
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <br>
+
+            <div class="input-field">
+                <input type="password" name="password2" placeholder=" " required>
+                <label for="password2">Confirm Password</label>
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <br>
+
+            <button type="submit" class="btn">Signup</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

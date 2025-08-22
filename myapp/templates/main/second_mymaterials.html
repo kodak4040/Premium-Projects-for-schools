@@ -1,0 +1,75 @@
+{% extends 'main/base.html' %}
+
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/second_mymaterials.css' %}">
+{% endblock %} 
+
+{% block content %}
+  <div class="kc">
+    <div class="material-container"> 
+      <h2 class="material-title">
+        <strong>Title:</strong> {{ materials.names_of_pdf_materials }}
+      </h2>
+      <div class="material-meta">
+        <span><strong>Chapters:</strong> {{ materials.number_of_chapters }}</span>
+        <span><strong>Pages:</strong> {{ materials.number_of_pages }}</span>
+        <span><strong>Format:</strong> {{ materials.format_of_materials }}</span>
+        <span><strong>Price:</strong> ₦{{ materials.price }}</span>
+      </div>
+
+      <div class="material-section">
+        <p class="material-heading">Abstract:</p>
+        <p class="material-text">
+          <span class="short-text">{{ materials.abstract|slice:":150" }}...</span>
+          <span class="full-text" style="display:none;">{{ materials.abstract }}</span>
+          <a href="#" class="toggle-btn">View More</a>
+        </p>
+      </div>
+
+      <div class="material-section">
+        <p class="material-heading">Introduction:</p>
+        <p class="material-text">
+          <span class="short-text">{{ materials.introduction|slice:":150" }}...</span>
+          <span class="full-text" style="display:none;">{{ materials.introduction }}</span>
+          <a href="#" class="toggle-btn">View More</a>
+        </p>
+      </div>
+
+      <div class="material-section">
+        <p class="material-heading">Conclusion:</p>
+        <p class="material-text">
+          <span class="short-text">{{ materials.conclusion|slice:":150" }}...</span>
+          <span class="full-text" style="display:none;">{{ materials.conclusion }}</span>
+          <a href="#" class="toggle-btn">View More</a>
+        </p>
+      </div>
+
+      <div class="add-to-cart">
+        <a href="{% url 'addcart' materials.id %}" class="cart-button">
+          <i class="fas fa-shopping-cart"></i>  Click here to select Material
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          const shortText = this.parentElement.querySelector(".short-text");
+          const fullText = this.parentElement.querySelector(".full-text");
+          if (fullText.style.display === "none") {
+            fullText.style.display = "inline";
+            shortText.style.display = "none";
+            this.textContent = "View Less";
+          } else {
+            fullText.style.display = "none";
+            shortText.style.display = "inline";
+            this.textContent = "View More";
+          }
+        });
+      });
+    </script>
+  </div>
+{% endblock %}

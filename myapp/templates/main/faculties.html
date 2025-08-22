@@ -1,0 +1,23 @@
+{% extends 'main/real_index.html' %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/faculties.css' %}"> 
+{% endblock %}
+
+
+{% block content %}
+<div class="fk">
+    <!-- Faculty List -->
+    <div class="faculty-container">
+        <h2>Faculties Available</h2>
+        <div class="faculty-list">
+            {% for x in myfaculty %}
+            <a href="{% url 'myfac_material' x.pk %}" class="faculty-card">
+                <span class="faculty-name">{{ x.names_of_faculty }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

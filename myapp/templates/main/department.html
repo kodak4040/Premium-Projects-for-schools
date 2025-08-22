@@ -1,0 +1,25 @@
+{% extends 'main/real_index.html' %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/department.css' %}"> 
+{% endblock %}
+
+{% block content %}
+<div class="gk">
+    <!-- Department List -->
+    <div class="department-container">
+        <h2>DEPARTMENTS UNDER {{ faculty }} FACULTY</h2>
+        <div class="department-list">
+            {% for x in department %}
+            <a href="{% url 'dep_materials' x.pk %}" class="department-card">
+                <span class="department-name">{{ x.names_of_department }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

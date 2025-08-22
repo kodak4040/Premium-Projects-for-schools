@@ -1,0 +1,15 @@
+{% extends 'main/real_index.html' %}
+{% load static %}
+{% block head %}
+   <link rel="stylesheet" href="{% static 'css/empty.css' %}"> 
+{% endblock %}
+    
+{% block content %}
+<div class="gg">
+    <div class="cart-empty">
+        <h2>🛒 Your Material cart is empty</h2>
+        <p>Add items before viewing your cart.</p>
+        <a href="{% url 'index' %}" class="btn-continue">Continue Shopping</a>
+    </div>
+</body>
+{% endblock %}

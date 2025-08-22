@@ -1,0 +1,41 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'css/search.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+  <div class="gg">
+    {% comment %} <div class="container"> {% endcomment %}
+      <h2>Search Results for "{{ query }}"</h2>
+
+      {% if results %}
+        {% for result in results %}
+          {% if result.names_of_faculty %}
+            <div class="result-item">
+              <span class="result-label">Faculty</span>
+              <a href="{% url 'myfac_material' result.id %}">{{ result.names_of_faculty }}</a>
+            </div>
+
+          {% elif result.names_of_department %}
+            <div class="result-item">
+              <span class="result-label">Department</span>
+              <a href="{% url 'my_materials' result.id %}">{{ result.names_of_department }}</a>
+            </div>
+
+          {% elif result.names_of_pdf_materials %}
+            <div class="result-item">
+              <span class="result-label">Material</span>
+              <a href="{% url 'second_materials' result.id %}">{{ result.names_of_pdf_materials }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <p class="no-results">No results found for "{{ query }}"</p>
+      {% endif %}
+    {% comment %} </div> {% endcomment %}
+  </div>
+{% endblock %}

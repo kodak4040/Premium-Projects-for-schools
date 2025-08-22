@@ -1,0 +1,22 @@
+<body>
+    {% if submitted %}
+    <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999;">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="toast-message alert alert-{{ message.tags }}" style="padding: 10px 20px; border-radius: 5px; margin-bottom: 10px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- ✅ Auto-redirect only on login success -->
+    {% if submitted and redirect %}
+    <script>
+        setTimeout(function() {
+            window.location.href = "{% url redirect_url %}";
+        }, 4000); // Wait 2 seconds
+    </script>
+    {% endif %}
+</body>

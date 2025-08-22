@@ -1,0 +1,82 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+
+{% block head %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/students.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="zz">
+    <div class="wrapper">
+        <form action="" method="POST">
+            {% csrf_token %}
+            <h1>Registration</h1>
+            <br><br>
+
+            
+            <!-- First Name -->
+            <div class="input-field">
+                <input type="text" name="first_name" placeholder=" " required>
+                <label for="first_name">First Name</label>
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <br>
+
+            <!-- Last Name -->
+            <div class="input-field">
+                <input type="text" name="last_name" placeholder=" " required>
+                <label for="last_name">Last Name</label>
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <br>
+
+            <!-- Phone Number -->
+            <div class="input-field">
+                <input type="tel" name="phone_number" placeholder=" " required>
+                <label for="phone_number">Phone Number</label>
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <br>
+
+            <!-- Gender -->
+            <div class="input-box">
+              <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+                <select id="gender" name="gender" required>
+                  <option value="" disabled selected>Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+            </div>
+            <br>
+
+            <!-- Department -->
+            <div class="input-field">
+                <input type="text" name="department" placeholder=" " required>
+                <label for="department">Department</label>
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <br>
+
+            <!-- Faculty -->
+            <div class="input-field">
+                <input type="text" name="faculty" placeholder=" " required>
+                <label for="faculty">Faculty</label>
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <br>
+
+            <!-- Institution -->
+            <div class="input-field">
+                <input type="text" name="institution" placeholder=" " required>
+                <label for="institution">Institution</label>
+                <i class="fa-solid fa-school"></i>
+            </div>
+            <br>
+
+            <button type="submit" class="btn">Signup</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
